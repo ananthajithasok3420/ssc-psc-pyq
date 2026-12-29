@@ -509,7 +509,7 @@ function home(){phase='home';clearInterval(tick);$('tm').classList.add('hide');c
  <div class="bar"><input id="qs" placeholder="${L.srch}" value="${esc(q)}" oninput="q=this.value;listMocks()"><button class="pill recbtn" onclick="records()">Records (${(S.get('rec')||[]).length})</button></div>
  <div class="tabs"><button class="${gi<0?'on':''}" onclick="gi=-1;ti=-1;home()">${L.all} (${all.length})</button>${D.groups.map((g,i)=>`<button class="${gi==i?'on':''}" onclick="gi=${i};ti=-1;home()">${esc(g.name)}</button>`).join('')}</div>`;
  if(gi>=0&&D.groups[gi].tiles.length>1)h+=`<div class="tabs t"><button class="${ti<0?'on':''}" onclick="ti=-1;home()">${L.all}</button>${D.groups[gi].tiles.map((x,i)=>`<button class="${ti==i?'on':''}" onclick="ti=${i};home()">${esc(x.name)}</button>`).join('')}</div>`;
- h+=`<div id="ls"></div><div class="foot">© ${esc(D.brand)} · ${esc(D.handle)}<br><span style="opacity:.75">${esc(D.note||'')}</span></div>`;$('app').innerHTML=h;listMocks();scrollTo(0,0);try{const tb=document.querySelector('.tabs .on');if(tb)tb.scrollIntoView({inline:'center',block:'nearest'});const t2=document.querySelector('.tabs.t .on');if(t2)t2.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}}
+ h+=`<div id="ls"></div><div class="foot">© ${esc(D.brand)} · ${esc(D.handle)} · Made by Ananthajith Asokkumar<br><span style="opacity:.75">${esc(D.note||'')}</span></div>`;$('app').innerHTML=h;listMocks();scrollTo(0,0);try{const tb=document.querySelector('.tabs .on');if(tb)tb.scrollIntoView({inline:'center',block:'nearest'});const t2=document.querySelector('.tabs.t .on');if(t2)t2.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}}
 function listMocks(){const L=t(),k=q.trim().toLowerCase(),best=S.get('best')||{};let h='',c=0;
  D.groups.forEach((g,a)=>{if(gi>=0&&gi!=a)return;g.tiles.forEach((tl,b)=>{if(ti>=0&&gi>=0&&ti!=b)return;const xs=tl.tests.filter(x=>!k||(x.t+' '+tl.name+' '+g.name).toLowerCase().includes(k));if(!xs.length)return;c+=xs.length;
   h+=`<div class="gh">${esc(g.name)}${tl.name&&tl.name!==g.name?' › '+esc(tl.name):''}<i></i><em>${xs.length}</em></div><div class="grid">`+xs.map(x=>{const bs=best[x.id],sv=S.get('pg_'+x.id),pv=S.get('pr_'+x.id),prd=pv&&pv.a?Object.keys(pv.a).length:0;
@@ -877,6 +877,5 @@ function clearRecs(){
 .rk.mock{background:rgba(88,64,192,.14);color:var(--pr3)}
 .rk.practice{background:rgba(63,156,118,.16);color:var(--ok)}
 </style>
-<div style="position:fixed;left:50%;transform:translateX(-50%);bottom:10px;z-index:9999;background:rgba(20,20,30,.82);color:#fff;padding:6px 14px;border-radius:999px;font:600 12.5px/1.4 system-ui,-apple-system,sans-serif;letter-spacing:.02em;pointer-events:none;white-space:nowrap">Made by Ananthajith Asokkumar</div>
 </body>
 </html>
